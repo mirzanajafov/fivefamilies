@@ -82,6 +82,7 @@ func TestCommentsAreFoundInEveryKindOfFileTheRepoHolds(t *testing.T) {
 		"m.svg":                             {"<svg><!-- why --><path/></svg>\n", []int{1}},
 		"README.md":                         {"text\n[//]: # (why)\n<!-- why -->\n", []int{2, 3}},
 		"go.sum":                            {"example.com v1.0.0 h1:x\n", nil},
+		"LICENSE":                           {"MIT License\n# not a comment in a license\n", nil},
 		"./bench/results/profile/a/cpu.txt": {"# not a comment in profile output\n", nil},
 	}
 	for name, c := range cases {
