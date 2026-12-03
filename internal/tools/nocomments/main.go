@@ -103,7 +103,7 @@ func finderFor(path string) (finder, error) {
 		return byLine(markdownComment.MatchString), nil
 	case ext == ".png":
 		return pngComments, nil
-	case ext == ".sum", ext == ".txt" && strings.HasPrefix(filepath.ToSlash(filepath.Clean(path)), "bench/results/profile/"):
+	case ext == ".sum", name == "LICENSE", ext == ".txt" && strings.HasPrefix(filepath.ToSlash(filepath.Clean(path)), "bench/results/profile/"):
 		return skip, nil
 	}
 	return nil, errors.New("no comment rule for this kind of file")
